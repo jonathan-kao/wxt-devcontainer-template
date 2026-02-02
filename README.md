@@ -1,6 +1,6 @@
-# WXT + React Browser Extension Template
+# WXT + React Side Panel Extension Template
 
-A minimal, clean template for building Chrome/Chromium browser extensions with WXT and React. Perfect for rapid development and reuse.
+A minimal, clean template for building Chrome browser extensions with side panel UI using WXT and React. Perfect for rapid development and reuse.
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ A minimal, clean template for building Chrome/Chromium browser extensions with W
    - Select the `.output/chrome-mv3-dev/` folder
 
 4. **Start developing:**
-   - Edit files in `entrypoints/popup/`, `entrypoints/background.ts`, or `entrypoints/content.ts`
+   - Edit files in `entrypoints/sidepanel/`, `entrypoints/background.ts`, or `entrypoints/content.ts`
    - Changes rebuild automatically
    - Reload the extension in Chrome to see updates (click reload icon or press Alt+R)
 
@@ -53,13 +53,13 @@ Output: `.output/chrome-mv3/` folder (ready to upload to Chrome Web Store)
 
 ```
 ├── entrypoints/
-│   ├── background.ts        # Service worker
+│   ├── background.ts        # Service worker (sets up side panel)
 │   ├── content.ts           # Content script
-│   └── popup/               # Popup UI
+│   └── sidepanel/           # Side panel UI
 │       ├── App.tsx          # React component
-│       ├── App.css          # Popup styles
+│       ├── App.css          # Side panel styles
 │       ├── main.tsx         # React entry
-│       └── index.html       # Popup HTML
+│       └── index.html       # Side panel HTML
 ├── public/
 │   └── icon/                # Extension icons
 ├── assets/                  # Static assets
@@ -77,11 +77,15 @@ Output: `.output/chrome-mv3/` folder (ready to upload to Chrome Web Store)
 2. **Replace icons:**
    - Update files in `public/icon/` (16, 32, 48, 96, 128px)
 
-3. **Modify popup UI:**
-   - Edit `entrypoints/popup/App.tsx` (React component)
-   - Edit `entrypoints/popup/App.css` for styles
+3. **Modify side panel UI:**
+   - Edit `entrypoints/sidepanel/App.tsx` (React component)
+   - Edit `entrypoints/sidepanel/App.css` for styles
 
-4. **Add content scripts or background logic:**
+4. **Customize side panel behavior:**
+   - Edit `entrypoints/background.ts` to configure when the panel opens
+   - Use `chrome.sidePanel.setOptions()` for dynamic control
+
+5. **Add content scripts or background logic:**
    - Edit `entrypoints/content.ts` or `entrypoints/background.ts`
 
 ## Troubleshooting
@@ -94,7 +98,7 @@ Output: `.output/chrome-mv3/` folder (ready to upload to Chrome Web Store)
 **Changes not updating?**
 - CSS updates should be instant
 - For code changes, reload the extension manually
-- Check browser console for errors (right-click popup → Inspect)
+- Check browser console for errors (right-click side panel → Inspect)
 
 **Need to clean up?**
 - `.output/` folder contains build artifacts (safe to delete, will regenerate)

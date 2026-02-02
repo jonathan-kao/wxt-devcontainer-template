@@ -11,4 +11,10 @@ export default defineConfig({
   webExt: {
     disabled: true,
   },
+  manifest: {
+    permissions: ['sidePanel'],
+    action: {
+      default_title: 'Open side panel',
+    },
+  },
 });
