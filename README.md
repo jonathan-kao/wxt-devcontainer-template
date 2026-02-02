@@ -13,8 +13,7 @@ A minimal, clean template for building Chrome/Chromium browser extensions with W
 
 1. **Clone and install:**
    ```bash
-   git clone <repo-url>
-   cd leetcode-ta
+   git clone https://github.com/jonathan-kao/wxt-devcontainer-template.git
    pnpm install
    ```
 
